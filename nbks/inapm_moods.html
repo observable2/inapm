@@ -1,0 +1,29 @@
+<!doctype html>
+<notebook theme="air">
+  <title>Moods &amp; Conjunctions</title>
+  <script id="4" type="text/markdown">
+    <span style="float: right; font-variant: small-caps;">Working Draft</span>
+    # Moods &amp; Conjunctions
+  </script>
+  <script id="13" type="text/markdown">
+    Paragraph p1, lorem ipsum ... <span data-nb="sample"></span>
+  </script>
+  <script id="29" type="module" pinned="">
+    const { value: nbsNotes } = await nbs().next();
+    display(nbsNotes);
+  </script>
+  <script id="16" type="text/markdown" pinned="">
+    #### *Note Drafts:*
+    <div id="nbs"> <!-- divs with this id have display:none in these inapm notebooks -->
+
+    <div id="sample"> Sample note text.</div>
+
+    </div>
+  </script>
+  <script id="5" type="text/markdown" hidden>
+    *Draft in this cell named* `_draft`. The Markdown in cells whose names begin with ‘`_`’ will not be displayed on pages of the Observable Framework static site.
+  </script>
+  <script id="6" type="module" pinned="">
+    import { nbs } from "observable:@shadoof/inapm0_shared"
+  </script>
+</notebook>

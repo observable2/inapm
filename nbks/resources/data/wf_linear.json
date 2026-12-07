@@ -1,0 +1,109 @@
+{
+  "segments": [
+    {
+      "speaker_id": "speaker-0",
+      "speaker_name": "Speaker 1",
+      "wdlist": [
+        {
+          "start": 1.86,
+          "end": 2.45,
+          "word": "rich "
+        },
+        {
+          "start": 2.46,
+          "end": 3.11,
+          "word": "scarlet "
+        },
+        {
+          "start": 3.81,
+          "end": 4.61,
+          "word": "deepens "
+        },
+        {
+          "start": 5.06,
+          "end": 5.47,
+          "word": "herb "
+        },
+        {
+          "start": 5.58,
+          "end": 6.11,
+          "word": "path. "
+        },
+        {
+          "start": 7.59,
+          "end": 8.08,
+          "word": "faint, "
+        },
+        {
+          "start": 8.17,
+          "end": 9.09,
+          "word": "turquoise "
+        },
+        {
+          "start": 9.69,
+          "end": 10.459999999999999,
+          "word": "fills "
+        },
+        {
+          "start": 10.84,
+          "end": 11.459999999999999,
+          "word": "mountain "
+        },
+        {
+          "start": 11.469999,
+          "end": 12.139999,
+          "word": "window. "
+        },
+        {
+          "start": 13.87,
+          "end": 14.28,
+          "word": "envy "
+        },
+        {
+          "start": 14.28,
+          "end": 14.729999999999999,
+          "word": "you "
+        },
+        {
+          "start": 15.23,
+          "end": 15.96,
+          "word": "butterfly "
+        },
+        {
+          "start": 17.109999,
+          "end": 17.579998999999997,
+          "word": "through "
+        },
+        {
+          "start": 17.59,
+          "end": 18.4,
+          "word": "dreams "
+        },
+        {
+          "start": 18.969999,
+          "end": 19.299999,
+          "word": "under "
+        },
+        {
+          "start": 19.299999,
+          "end": 19.749999,
+          "word": "flowers "
+        },
+        {
+          "start": 21.059998999999998,
+          "end": 21.499999,
+          "word": "wine "
+        },
+        {
+          "start": 21.579999,
+          "end": 22.159999,
+          "word": "flying "
+        }
+      ],
+      "start": 1.86,
+      "end": 22.159999,
+      "tx_id": "1639266548223289856",
+      "media_id": "41c47a45ee52"
+    }
+  ]
+}

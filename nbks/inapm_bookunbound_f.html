@@ -1,0 +1,139 @@
+<!doctype html>
+<notebook theme="air">
+  <title>Book Unbound ƒ</title>
+  <script id="0" type="text/markdown">
+    <span style="float: right; font-variant: small-caps;">Working Draft</span>
+    # <cite>Book Unbound</cite> ƒ
+  </script>
+  <script id="10" type="text/markdown">
+    As for other works in HyperCard, the code for <cite>Book Unbound</cite> was written in its scripting language, HyperTalk, and developed from earlier related works in this personal computing framework. Selected snippets from the scripts are cited below, with references back to scripting used in earlier pieces. The basic workings of the HyperCard stack will be exposed in a reengineered form here.
+  </script>
+  <script id="45" type="text/markdown">
+    ```
+
+    ```
+  </script>
+  <script id="3" type="text/markdown" hidden>
+    *Draft in this cell.*
+  </script>
+  <script id="43" type="text/markdown">
+    ---
+  </script>
+  <script id="58" type="module">
+    const supplyMarkdown = display(md`>*there is a temptation to make the critique itself an object like the work considered an object of attention presented without further comment neither declaiming nor explaining it presents still the crowd cries out for reassurance values a ground to stand on wants to know what to think
+    <br>these works have an essential seductive quality no matter how troubling their form and content no matter how painful the impressions created by materials and imagery these stark configurations and massive wall bound constructions of sombre colour found objects rusting scrap obscure photographs torn printed extracts all juxtaposed with dim minimal abstraction they welcome the eye a tableau allowing it rest enjoyment pleasure they still the heart lead inwards
+    <br>this is work founded on an idealism which demands that in the midst of the green world there must be some reminder of the grey the contrary consolation is of little interest
+    <br>everyday inanimate objects are simplified abstracted made more substantial and weighty turned to stone and metal conjoined or constructed in closed and enclosing configurations of intensely wall related installations chairs rooms tables tableaux
+    <br>something has been added to transform many of these simple objects all too easy to behold into instruments of torture the table burns its electricity silently without a flame
+    <br>the materials and their configurations shabby equipment always deteriorating pretend an inadequacy an inability to present the articulate tableau but insist on a venture a raid a fight to recover what is lost neither gain nor loss restlessness
+    <br>representations of living things parts of the body and its clothing gloves coats torsos arms are presented materially transformed by the media used lead wax rubber plaster media which both solidify and give dead nature
+    <br>the forms of living things in the work have shapes which are wasted worn distorted they are tortuously arranged or suspended within the formal configurations of simplified everyday objects or even the abstract configurations of no things
+    <br>there is a crowd present in the work photographic images from newspapers magazines film television all but hidden by its closures staring shouting surging out from within but its concerns are great set in judgement beyond and outside the wall bound frame*`)
+  </script>
+  <script id="59" type="module" pinned="">
+    const criticalTheorySupply = display(supplyMarkdown.innerText)
+  </script>
+  <script id="60" type="module" pinned="">
+    function occurrencesMap (supplyText) {
+      let occurrences = new Map(); // create a Map
+      let words = supplyText.split(/\s/); // split string literal supply text into words
+      for (let i = 0; i < words.length; i++) {
+        // iterate through the words
+        let word = words[i]; // get the current word
+        if (occurrences.has(word)) {
+          // if we already have an entry for the word
+          occurrences.get(word).push(i); // add its occurrence number to the array for that word
+        } else {
+          // we don't yet have an entry for the word, so
+          occurrences.set(word, [i]); // create an entry with an array containing the first occurrence number
+        }
+      }
+      return occurrences;
+    }
+  </script>
+  <script id="61" type="module" pinned="">
+    const criticalTheoryMap = () => occurrencesMap(criticalTheorySupply);
+  </script>
+  <script id="63" type="module">
+    html`<div id="ctheory" class="display"></div>`
+  </script>
+  <script id="64" type="module" pinned="">
+    async function collocationalPlayer(supplyText, supplyTextMap, displayId) {
+      let words = supplyText.split(/\s/); // put the supply texts words into an array
+      let displayIndex = randomInteger(words.length); // pick the index of a random word to start
+      let currentWord = words[displayIndex]; // and make it the current word
+      let display = document.getElementById(displayId); // this is our display area
+      display.innerHTML = "";
+      for (let i = 0; i < words.length; i++) {
+        // this loops for the number of words in the supply text
+        // and then allows the function to return (as the original did)
+        let screenWords = [];
+        for (let j = 0; j < 16; j++) {
+          // an arbitrary number, based on the original and Macintosh SE display size
+          let displayWord = currentWord;
+          if (
+            // insert blank line if currentWord is a paragraph-ending word
+            [
+              "think",
+              "inwards",
+              "interest",
+              "tableaux",
+              "flame",
+              "restlessness",
+              "nature",
+              "things",
+              "frame"
+            ].includes(currentWord)
+          ) {
+            displayWord += "&lt;br&gt;&lt;br&gt;"; // blank line via 2 br tags
+          }
+          // add current word to the display
+          screenWords.push(displayWord);
+          let possibleIndexes = supplyTextMap.get(currentWord); // get current word’s occurrences
+          displayIndex =
+            (possibleIndexes[randomInteger(possibleIndexes.length)] + 1) %
+            words.length; // pick an occurrence
+          currentWord = words[displayIndex];
+          i = ++i % words.length;
+        }
+        fadeInByWord(screenWords, display, 800); // fade in 16 words, one by one
+        // time is needed to complete this animation
+        await Promises.delay(16 * 800 + 800);
+        // gracefully fade out the 16 words
+        display.style.color = "ivory";
+        // time is needed for the color transition
+        await Promises.delay(3000);
+        // clear and reset the text color of the display area
+        display.innerHTML = "";
+        display.style.color = "black";
+      }
+      return "The collocational player has finished playing. Refresh page to restart.";
+    }
+  </script>
+  <script id="65" type="module" pinned="">
+    const playOnRefresh = () =>
+      collocationalPlayer(criticalTheorySupply, criticalTheoryMap, "ctheory");
+  </script>
+  <script id="124" type="text/html" pinned="">
+    <p><em>This cell is styling CSS for the display elements.</em></p>
+    <style>
+      .display {
+        height: 30vw;
+        width: 45vw;
+        margin-left: 3vw;
+        font-size: 3vw;
+        background-color: ivory;
+        padding: 1vw;
+        overflow: hidden;
+        transition: color 2.5s ease-in-out;
+        -o-transition: color 2.5s ease-in-out;
+        -ms-transition: color 2.5s ease-in-out;
+        -moz-transition: color 2.5s ease-in-out;
+        -webkit-transition: color 2.5s ease-in-out;
+      }
+    </style>
+  </script>
+  <script id="18" type="module" pinned="">
+    import { fadeInByWord, randomInteger } from "observable:@shadoof/inapm0_shared"
+  </script>
+</notebook>

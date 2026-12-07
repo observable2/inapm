@@ -1,0 +1,399 @@
+<!doctype html>
+<notebook theme="air">
+  <title>wine flying ƒ</title>
+  <script id="0" type="text/markdown">
+    # wine flying ƒ
+  </script>
+  <script id="5" type="text/markdown">
+    <div id="frame"><img class="visible colophon" src="${imgs.colophon}"><div id="display"><img id="wfImg">${buildSpels(verseSpanned).spansStr}</div></div>
+  </script>
+  <script id="501" type="module">
+    // In Observable this was a generator cell (`play = { ... yield "playing [while (true)]" ... }`).
+    // The Kit has no top-level generator cells, so `play` is a plain async function that is started once, below.
+    async function play() {
+      css;
+      buildSpels(verseSpanned);
+      // the page cell that holds #wfImg and the spels has no declared dependency on this one, so wait for it
+      while (!document.getElementById("wfImg")) await Promises.delay(50);
+      let imgElem = document.getElementById("wfImg");
+      while (true) {
+        await Promises.delay(3000);
+        for (let score = 0; score < scores.length; ++score) {
+          if (score == scores.length - 2) {
+            let rdnScore = readThrough_rdnPath();
+            scores[scores.length - 2] = rdnScore;
+            scores[scores.length - 1] = rdnScore;
+          }
+          let theScore = scores[score];
+          for (let idx = 0; idx < theScore.length; idx++) {
+            let displaySpel = theScore[idx];
+            let id = spels.get(displaySpel.spel).id;
+            document.getElementById(id).classList.toggle("visible");
+            if (theScore == word_char) {
+              imgElem.src = imgs[displaySpel.spel];
+              imgElem.classList.toggle("visible");
+              await Promises.delay(displaySpel.pause * 1500);
+            } else if (theScore == test_all) {
+              imgElem.src = imgs.all;
+              imgElem.classList.toggle("visible");
+            } else await Promises.delay(displaySpel.pause * 1000);
+            // await scorepause(theScore[unit].pause, theScore[unit].id);
+            // console.log(`index: ${i}`);
+          }
+          await Promises.delay(config.msAfterScore);
+        }
+      }
+    }
+    const playing = play(); // runs for as long as the page is open
+    display("playing [while (true)]");
+  </script>
+  <script id="1705" type="text/markdown">
+    This year (2021) I was suddenly able to make a contemporary recreation of what I think of as my first ‘finished’ animated poetic text for personal computer screens. I published *wine flying* as a HyperCard stack in 1989 – programmed in HyperTalk for early Macintosh computers – and also as an artist's book (London: Wellsweep Press). At the time, I anticipated the development of software that would allow poets to ‘score the spelt air,’ literalizing, for the screen’s visuality, certain implicit temporalities of the poetic open field. There is still no software, of which I am aware, which responds appropriately to these potentialities. And it was not until the last year or two that I encountered a programming platform that has anything like the expressive ease of HyperTalk for non-specialist makers who want to do something other than code for commerce or transaction. Observable is that platform. So, now again, I’m working to score the spelt air.
+
+    This notebook drives the simple [stand-alone web app version](https://shadoof.github.io/xmas) of this piece, live. The timings for these animations are, thanks to [Reduct.Video](https://reduct.video), aligned with actual readings by myself. Although silent, the rhythms of this animated typography are thus a function of my translations’ and adaptions’ evocalization in aurality.
+
+    For those interested in the original *wine flying* and related early pieces, the [Internet Archive](https://archive.org/) made it possible to upload and catalog HyperCard stacks, and in a framework that allows them to be experienced in their contemporary form, emulated in a web browser. *wine flying* is [available here](https://archive.org/details/hypercard_wine-flying), along with [a number of my other early HyperCard works](https://archive.org/search.php?query=john%20cayley&and[]=mediatype%3A%22software%22).
+  </script>
+  <script id="1344" type="module" pinned="">
+    const config = ({ msAfterScore: 3000 });
+    display(config);
+  </script>
+  <script id="511" type="module" pinned="">
+    async function scorepause(pause, id) {
+      document.getElementById(`${id}`).classList.toggle("visible");
+      return Promises.delay(pause * 1000);
+    }
+  </script>
+  <script id="629" type="module">
+    md`Your maker-composed text can be typed in here:`
+  </script>
+  <script id="582" type="module" pinned="">
+    const verse = html`<pre>
+    rich  scarlet
+                                       deepens
+                                                              herb          path
+    faint turquoise
+                                       fills
+                                                              mountain window
+
+    envy     you
+    butterfly
+                                       through dreams
+                                       under    flowers
+
+    wine          flying
+    </pre>`;
+    display(verse);
+  </script>
+  <script id="1026" type="module" pinned="">
+    // htl's html`` escapes interpolated strings, so build the element from the markup string explicitly
+    const verseSpanned = (() => {
+      const container = document.createElement("div");
+      container.innerHTML = addSpansTo(verse);
+      return container.removeChild(container.firstElementChild); // display() only attaches parentless elements
+    })();
+    display(verseSpanned);
+  </script>
+  <script id="974" type="module" pinned="">
+    function addSpansTo(verseElem) {
+      let newText = ``;
+      let text = verseElem.innerHTML;
+      let spelStart = text.search(/\S/); // nonwhitespace
+      while (spelStart != -1) {
+        newText += text.substr(0, spelStart);
+        text = text.substr(spelStart);
+        let spelEnd = text.search(/\s/); // whitespace
+        if (spelEnd == -1) spelEnd = text.length; // text ends with nonwhitespace
+        newText += `<span>` + text.substr(0, spelEnd) + `</span>`;
+        text = text.substr(spelEnd);
+        spelStart = text.search(/\S/);
+      }
+      return `<pre>${newText}</pre>`;
+    }
+  </script>
+  <script id="1051" type="module" pinned="">
+    function pxToVw(px) {
+      return px * (100 / document.documentElement.clientWidth);
+    }
+  </script>
+  <script id="1166" type="module" pinned="">
+    const spels = buildSpels(verseSpanned).spels;
+    display(spels);
+  </script>
+  <script id="844" type="module">
+    function buildSpels(verseSpannedElem) {
+      // builds the spels array of spel objects and returns styled spans for display
+      let spansStr = ``;
+      let spels = new Map();
+      let spelArray = [];
+      let verseSpans = Array.from(verseSpanned.children);
+      verseSpans.forEach((span, idx) => {
+        let spel = {};
+        spel.id = "u" + idx;
+        spel.string = span.innerText;
+        spel.leftvw = pxToVw(span.offsetLeft);
+        spel.topvw = pxToVw(span.offsetTop);
+        spels.set(spel.string, spel);
+        spansStr += `<span id="${spel.id}" class="text" style="left:${spel.leftvw}vw;top:${spel.topvw}vw">${span.innerHTML}</span>`;
+      });
+      return { spansStr, spels };
+    }
+  </script>
+  <script id="948" type="module">
+    function alignedSpels(_audioJSON) {
+      let allWords = [];
+      Object.keys(_audioJSON).forEach((segment) => {
+        _audioJSON[segment].forEach((speech) => {
+          allWords = allWords.concat(speech.wdlist);
+        });
+      });
+      let aSpels = [];
+      allWords.forEach((word, idx) => {
+        let p = word.end - word.start;
+        if (idx < allWords.length - 1) {
+          p = p + (allWords[idx + 1].start - word.end);
+        }
+        let spel = word.word.match(/\w*/)[0];
+        aSpels.push({ spel: spel, pause: p });
+      });
+      return aSpels;
+    }
+  </script>
+  <script id="947" type="module">
+    const readThrough_linear = alignedSpels(wfJSON.linear);
+    display(readThrough_linear);
+  </script>
+  <script id="884" type="module">
+    const readThrough_parallel = alignedSpels(wfJSON.parallel);
+    display(readThrough_parallel);
+  </script>
+  <script id="1302" type="module">
+    const readThrough_path = alignedSpels(wfJSON.path);
+    display(readThrough_path);
+  </script>
+  <script id="1672" type="module">
+    function readThrough_rdnPath() {
+      let segments = readThrough_path.slice(0);
+      segments[segments.length - 1].pause = 2.5;
+      segments = shuffle([
+        segments.slice(0, 6),
+        segments.slice(6, 11),
+        segments.slice(11, 14),
+        segments.slice(14)
+      ]);
+      let flattened = segments.reduce((a, b) => a.concat(b), []);
+      return flattened;
+    }
+  </script>
+  <script id="1680" type="module" pinned="">
+    // The Observable notebook imported `shuffle` from @dla/functions, which is not publicly available.
+    // This is a standard Fisher–Yates shuffle that returns a new array.
+    function shuffle(array) {
+      const a = array.slice();
+      for (let i = a.length - 1; i > 0; --i) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+  </script>
+  <script id="1335" type="module">
+    const toggleAll = (() => {
+      let a = [];
+      spels.forEach((val, key) => a.push({ spel: key, pause: 0 }));
+      return a;
+    })();
+    display(toggleAll);
+  </script>
+  <script id="1356" type="module">
+    const parallel_segments = (() => {
+      let p = readThrough_parallel;
+      let a = [];
+      a = addFade(p.slice(0, 4), a);
+      a = addFade(p.slice(4, 6), a);
+      a = addFade(p.slice(6, 10), a);
+      a = addFade(p.slice(10, 13), a);
+      a = addFade(p.slice(13, 15), a);
+      a = addFade(p.slice(15, 19), a, 1.5);
+      return a;
+    })();
+    display(parallel_segments);
+  </script>
+  <script id="1431" type="module">
+    const path_fading = (() => {
+      let p = readThrough_path;
+      let a = [];
+      a = addFade(p.slice(0, 6), a);
+      a = addFade(p.slice(6, 11), a);
+      a = addFade(p.slice(11, 14), a);
+      a = addFade(p.slice(14, 19), a, 1.5);
+      return a;
+    })();
+    display(path_fading);
+  </script>
+  <script id="1444" type="module">
+    const word_char = (() => {
+      let p = readThrough_path;
+      let a = [];
+      for (let idx = 0; idx < p.length - 1; ++idx) {
+        a = addFade(p.slice(idx, idx + 1), a);
+      }
+      a = addFade(p.slice(p.length - 1, p.length), a, 1.5);
+      return a;
+    })();
+    display(word_char);
+  </script>
+  <script id="1577" type="module">
+    const test_all = (() => {
+      let a = [];
+      spels.forEach((val, key) => a.push({ spel: key, pause: 0 }));
+      return a;
+    })();
+    display(test_all);
+  </script>
+  <script id="1366" type="module">
+    function addFade(s, a, interPause = 0) {
+      a = a.concat(s);
+      if (interPause > 0) {
+        a[a.length - 1] = { spel: a[a.length - 1].spel, pause: interPause };
+      }
+      s.forEach((val) => a.push({ spel: val.spel, pause: 0 }));
+      a[a.length - 1] = s[s.length - 1];
+      return a;
+    }
+  </script>
+  <script id="507" type="module" pinned="">
+    const scores = [
+      readThrough_linear,
+      toggleAll,
+      parallel_segments,
+      word_char,
+      path_fading,
+      // randomly chosen segments will be injected into the following on play()
+      readThrough_path,
+      readThrough_path
+      // test_all
+    ];
+    display(scores);
+  </script>
+  <script id="16" type="module" pinned="">
+    const css = html`<style>
+
+    @font-face {
+      font-family: 'NotoSerif';
+      src: local('NotoSerif'),
+      url(${await FileAttachment("resources/fonts/NotoSerif-Regular.woff2").url()}) format('woff2')
+    }
+
+      :root {
+        --ffam: NotoSerif, serif;
+        --fsize: 2.3vw;
+      }
+
+      #frame {
+        position: relative;
+        padding: 1vw;
+        min-width: 100vw;
+        background-color: black;
+        font-family: var(--ffam);
+        font-size: var(--fsize);
+        color: floralwhite;
+        cursor: none;
+        overflow: hidden;
+      }
+
+      #display {
+        position: relative;
+        top: 2.2vw;
+        left: 40vw;
+        min-height: 47.8vw;
+        background-color: black;
+      }
+
+      pre:not([data-language]) {
+        margin: 0;
+        padding: 0;
+        font-family: var(--ffam);
+        font-size: var(--fsize);
+      }
+
+      img {
+        position: absolute;
+        top: -2.2vw;
+        left: -2.5vw;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        height: 100%;
+        width: 55%;
+        filter: invert(1);
+      }
+
+      img.visible {
+        opacity: .4;
+      }
+
+      img.colophon {
+        opacity: 1;
+        height: calc(100% - 2vw);
+        width: auto;
+        top: 1vw;
+        left: 1vw;
+      }
+
+      .text {
+        position: absolute;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+      }
+
+      .text.visible {
+        opacity: 1;
+      }
+
+    </style>`;
+    display(css);
+  </script>
+  <script id="1209" type="text/markdown">
+    #### File attachment references
+  </script>
+  <script id="1513" type="module" pinned="">
+    const wfJSON = ({
+      linear: await FileAttachment("resources/data/wf_linear.json").json(),
+      parallel: await FileAttachment("resources/data/wf_parallel.json").json(),
+      path: await FileAttachment("resources/data/wf_path.json").json()
+    });
+    display(wfJSON);
+  </script>
+  <script id="1714" type="module" pinned="">
+    await FileAttachment("resources/data/wf_linear.json").url()
+  </script>
+  <script id="1387" type="module" pinned="">
+    const imgs = ({
+      all: await FileAttachment("resources/imgs/wf_all.png").url(),
+      you: await FileAttachment("resources/imgs/wf_you.png").url(),
+      under: await FileAttachment("resources/imgs/wf_under.png").url(),
+      wine: await FileAttachment("resources/imgs/wf_wine.png").url(),
+      mountain: await FileAttachment("resources/imgs/wf_mountain.png").url(),
+      flowers: await FileAttachment("resources/imgs/wf_flowers.png").url(),
+      herb: await FileAttachment("resources/imgs/wf_herb.png").url(),
+      dreams: await FileAttachment("resources/imgs/wf_dreams.png").url(),
+      faint: await FileAttachment("resources/imgs/wf_faint.png").url(),
+      turquoise: await FileAttachment("resources/imgs/wf_turquoise.png").url(),
+      deepens: await FileAttachment("resources/imgs/wf_deepens.png").url(),
+      envy: await FileAttachment("resources/imgs/wf_envy.png").url(),
+      butterfly: await FileAttachment("resources/imgs/wf_butterfly.png").url(),
+      scarlet: await FileAttachment("resources/imgs/wf_scarlet.png").url(),
+      flying: await FileAttachment("resources/imgs/wf_flying.png").url(),
+      window: await FileAttachment("resources/imgs/wf_window.png").url(),
+      path: await FileAttachment("resources/imgs/wf_path.png").url(),
+      rich: await FileAttachment("resources/imgs/wf_rich.png").url(),
+      through: await FileAttachment("resources/imgs/wf_through.png").url(),
+      fills: await FileAttachment("resources/imgs/wf_fills.png").url(),
+      colophon: await FileAttachment("resources/imgs/wf_colophon.png").url()
+    });
+    display(imgs);
+  </script>
+  <script id="1618" type="module" pinned="">
+    buildSpels(verseSpanned).spansStr
+  </script>
+</notebook>

@@ -1,0 +1,109 @@
+{
+  "segments": [
+    {
+      "speaker_id": "speaker-0",
+      "speaker_name": "Speaker 1",
+      "wdlist": [
+        {
+          "start": 1.91,
+          "end": 2.42,
+          "word": "rich "
+        },
+        {
+          "start": 2.49,
+          "end": 3.2700000000000005,
+          "word": "scarlet "
+        },
+        {
+          "start": 4.48,
+          "end": 5.210000000000001,
+          "word": "faint "
+        },
+        {
+          "start": 5.22,
+          "end": 6.06,
+          "word": "turquoise "
+        },
+        {
+          "start": 7.36,
+          "end": 8.17,
+          "word": "deepens "
+        },
+        {
+          "start": 9.4,
+          "end": 10.21,
+          "word": "fills "
+        },
+        {
+          "start": 11.469999,
+          "end": 11.909999,
+          "word": "herb "
+        },
+        {
+          "start": 12.009999,
+          "end": 12.599999,
+          "word": "path "
+        },
+        {
+          "start": 13.469999,
+          "end": 14.109999,
+          "word": "mountain "
+        },
+        {
+          "start": 14.179999,
+          "end": 14.809999000000001,
+          "word": "window "
+        },
+        {
+          "start": 16.82,
+          "end": 17.69,
+          "word": "butterfly "
+        },
+        {
+          "start": 18.719999,
+          "end": 19.049999,
+          "word": "under "
+        },
+        {
+          "start": 19.049999,
+          "end": 19.809999,
+          "word": "flowers. "
+        },
+        {
+          "start": 20.809999,
+          "end": 21.219999,
+          "word": "envy "
+        },
+        {
+          "start": 21.219999,
+          "end": 21.629999,
+          "word": "you "
+        },
+        {
+          "start": 22.609999000000002,
+          "end": 23.169999,
+          "word": "wine "
+        },
+        {
+          "start": 23.179999000000002,
+          "end": 23.849999,
+          "word": "flying "
+        },
+        {
+          "start": 24.749999000000003,
+          "end": 25.189999,
+          "word": "through "
+        },
+        {
+          "start": 25.199999000000002,
+          "end": 25.819999000000003,
+          "word": "dreams "
+        }
+      ],
+      "start": 1.91,
+      "end": 25.819999000000003,
+      "tx_id": "1639257934413531881",
+      "media_id": "e98d2e668e3b"
+    }
+  ]
+}

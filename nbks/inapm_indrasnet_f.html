@@ -6,10 +6,10 @@
     # <cite>Indra’s Net</cite> ƒ
   </script>
   <script id="46" type="text/markdown">
-    The contents and significance of the *Indra’s Net* HyperCard stack is discussed in [the corresponding expository chapter](inapm2_indrasnet) for this notebook. Here, we get on with exploring and reengineering selected dynamic pieces within the collection.
+    The contents and significance of the *Indra’s Net* HyperCard stack is discussed in [the corresponding expository chapter](inapm_indrasnet) for this notebook. Here, we get on with exploring and reengineering selected dynamic pieces within the collection.
   </script>
   <script id="47" type="text/markdown">
-    The focal hologogramic transformation within *Indra’s Net* was the acrostic, which, at this time, I categorized in a number of ways. The basic form was a “strict abecedarian or [head-]acrostic,” the description of which is given in the corresponding exposition. This hologogram will be outline here along with the “free abecedarian or internal acrostic,” which was known to other practitioners as a mesostic. ‘Under It All’ implemented the strict form and ‘Under It All <small>II</small>’ displayed the free form, then considered by me as an advance in terms of poetics. The supply text for both pieces is the same:
+    <a id="p1"></a>The focal hologogramic transformation within *Indra’s Net* was the acrostic, which, at this time, I categorized in a number of ways. The basic form was a “strict abecedarian or [head-]acrostic,” the description of which is given in the corresponding exposition. This hologogram will be outline here along with the “free abecedarian or internal acrostic,” which was known to other practitioners as a mesostic. ‘Under It All’ implemented the strict form and ‘Under It All <small>II</small>’ displayed the free form, then considered by me as an advance in terms of poetics. The supply text for both pieces is the same:
   </script>
   <script id="48" type="module">
     const supplyText = html`<div id="supplyText" style="font-style: italic; margin-left: 2rem;">under it all
@@ -196,7 +196,7 @@
     The `playText` HyperTalk script from the original stack is given below for comparison. Details of how the display was animated, however, will be found in the scripts attached to specific HyperCards where specific contents items were actually played. The `transWord` and `showWord` scripts of these cards did the work.
   </script>
   <script id="241" type="text/markdown">
-    Lastly, in these notes, we will explore the implementation of what I then called ‘collocational constraints’ as applied to the mesostic form of ‘Under It All <small>II</small>.’ These constraints were implemented as a simple bigram Markov model, and such models will be discussed in more detail in [Collocations ƒ](inapm2_collocations_f). The reengineered implementation is placed here, to allow readers to compared the juxtapose versions: the generated text-to-be-read of the constrained version with that of the earlier unconstrained version (above). Also, in a further development that was introduced by *Moods &amp; Conjuctions*, those characters transformed in the mesostic form are highlighted in bold as the text is generated. The HyperTalk scripts that realized these later features are also quoted for comparison with earlier scripts, and with their JavaScript reengineering.
+    Lastly, in these notes, we will explore the implementation of what I then called ‘collocational constraints’ as applied to the mesostic form of ‘Under It All <small>II</small>.’ These constraints were implemented as a simple bigram Markov model, and such models will be discussed in more detail in [Collocations ƒ](inapm_collocations_f). The reengineered implementation is placed here, to allow readers to compared the juxtapose versions: the generated text-to-be-read of the constrained version with that of the earlier unconstrained version (above). Also, in a further development that was introduced by *Moods &amp; Conjuctions*, those characters transformed in the mesostic form are highlighted in bold as the text is generated. The HyperTalk scripts that realized these later features are also quoted for comparison with earlier scripts, and with their JavaScript reengineering.
   </script>
   <script id="251" type="text/markdown">
     So, first, a new display area where we will animate ‘Under It All <small>II</small>’ as a **mesostic with collocational constraints**:
@@ -205,10 +205,10 @@
     html`<div id="uiaMesoColloc" class="display"></div><div id="uiaMesoCollocMntr" class="display monitor"></div>`
   </script>
   <script id="270" type="text/markdown">
-    We will need to make a `Map` of word occurrences in the supply text. These are explained in [Collocations ƒ](inapm2_collocations_f) from which we will also `import` the function that constructs such a `Map`, invoking it immediately following the `import`.
+    We will need to make a `Map` of word occurrences in the supply text. These are explained in [Collocations ƒ](inapm_collocations_f) from which we will also `import` the function that constructs such a `Map`, invoking it immediately following the `import`.
   </script>
   <script id="273" type="module" pinned="">
-    import { occurrencesMap } from "observable:@shadoof/inapm2_collocations_f"
+    import { occurrencesMap } from "observable:@shadoof/inapm_collocations_f"
   </script>
   <script id="278" type="module" pinned="">
     const uiaOccurrences = occurrencesMap(supplyTextString);

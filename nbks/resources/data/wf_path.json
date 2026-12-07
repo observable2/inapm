@@ -1,0 +1,109 @@
+{
+  "segments": [
+    {
+      "speaker_id": "speaker-0",
+      "speaker_name": "Speaker 1",
+      "wdlist": [
+        {
+          "start": 1.93,
+          "end": 2.82,
+          "word": "turquoise "
+        },
+        {
+          "start": 2.97,
+          "end": 3.85,
+          "word": "butterfly "
+        },
+        {
+          "start": 4.6,
+          "end": 5.31,
+          "word": "flying "
+        },
+        {
+          "start": 5.42,
+          "end": 5.97,
+          "word": "under "
+        },
+        {
+          "start": 6.6,
+          "end": 7.26,
+          "word": "scarlet "
+        },
+        {
+          "start": 7.64,
+          "end": 8.36,
+          "word": "flowers "
+        },
+        {
+          "start": 10.059999,
+          "end": 10.649999,
+          "word": "rich "
+        },
+        {
+          "start": 10.849999,
+          "end": 11.419999,
+          "word": "wine "
+        },
+        {
+          "start": 12.15,
+          "end": 12.940000000000001,
+          "word": "deepens "
+        },
+        {
+          "start": 13.46,
+          "end": 13.89,
+          "word": "herb "
+        },
+        {
+          "start": 14.03,
+          "end": 14.85,
+          "word": "dreams "
+        },
+        {
+          "start": 17.059999,
+          "end": 17.859999000000002,
+          "word": "envy "
+        },
+        {
+          "start": 18.33,
+          "end": 18.919999999999998,
+          "word": "fills "
+        },
+        {
+          "start": 18.959999,
+          "end": 19.289998999999998,
+          "word": "you "
+        },
+        {
+          "start": 21.079999,
+          "end": 21.599999,
+          "word": "through "
+        },
+        {
+          "start": 21.609999000000002,
+          "end": 22.339999,
+          "word": "window "
+        },
+        {
+          "start": 23.159999,
+          "end": 23.839999,
+          "word": "mountain "
+        },
+        {
+          "start": 24.009999,
+          "end": 24.559999,
+          "word": "path "
+        },
+        {
+          "start": 25.209999,
+          "end": 25.779999,
+          "word": "faint "
+        }
+      ],
+      "start": 1.93,
+      "end": 25.779999,
+      "tx_id": "1639266610801899747",
+      "media_id": "9925b945c1d9"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<notebook theme="air">
+  <title>HyperCard</title>
+  <script id="0" type="text/markdown">
+    <span style="float: right; font-variant: small-caps;">Working Draft</span>
+    # HyperCard
+  </script>
+  <script id="5" type="text/markdown" hidden>
+    *Drafting notes for the draft in this cell.*
+
+    an exemplary model of personal computing at least at the level of user-owned machine
+    - before networking
+    - easy to understand metaphor, although compare stack to book (volume, directory, file, etc.)
+    - local application construction, usable without scripting
+    - text, graphics, button - as framing objects all with behaviors, all programmable
+    - English-like scripting language with built in addressing, thus treating actual (readable) content as data structures; graphics and text treated equally
+    - no saving necessary (if computer is unplugged, development state is maintained - Book Unbound!! noting the difference with respect to archived versions of this program and the re-engineered version - this is key to personal computing since if development state persists then owners of the operating system infrastructure lose control of development and likely also access to user-linked data and data structures – compare to live notebooks like Observable)
+  </script>
+  <script id="8" type="text/markdown">
+    Apple personal computers had distinguished themselves, early on, with competitive graphics that were increasingly integrated with the other essential parts of their systems. But programs for specific tasks or audiovisual representations – readable, productive, entertaining, or whatever – had to be composed and loaded into memory as distinct arrays of linearly ordered lines, basically, *lists* of lines. These programs were then ‘run.’ Such simple structures were, and still are, fundamental. Within these lines, reserved words, variable names, and embedded data are charged, when ‘run,’ with creating and expressing all the more complex structures that received and processed further data or parameters produced by input devices’ events, and that had effects on the systems’ graphics and other output devices. Analogously with other early personal computer consumer products, an Apple ‘flavor’ of the procedural, interpreted, and high level language, BASIC, was the ‘personal,’ *user-accessible* programming medium. BASIC specified the vocabulary and syntax for these particular editable, ordered lists of *delineated* formal computer ‘language.’ A computer program is still, today, recognizable as an executable ordered list of lines composed of pre-classified tokens, regardless of state or circumstances before and after any particular ‘run’ of execution. This meant and still means that a software engineer may be recognized as a person capable of translating more complex structures and circumstances into lists of this kind and then also, in working toward a finished program, able to anticipate the effects of editing and rearranging such lists in order that a computational system might produce or represent another desired configuration of structures and circumstances.
+  </script>
+  <script id="22" type="text/markdown">
+    As Apple made and became identified with their Macintosh, HyperCard appeared amongst its applications. The Macintosh operating system made the basic operations of personal computing systems ‘visual’ and HyperCard did something similar for the configuration of computing devices so as to make them function or behave as other kinds of machine, including machines that deliver what we had, by then, learned to call ‘media’ – humanly readable text, music, animation, video, games etc. these things, in turn, delivering all manner of culturally implicated ‘content.’
+  </script>
+  <script id="43" type="text/markdown">
+    We say ‘visual' here with reference to what became a settled designation: ‘graphical user interface,’ soon rendered as the acronym GUI. This way of interfacing with computational devices was and is contrasted with the use of the ‘command line.’ The command line is also an interface but, in its manifestation to human perception, it is absolutely minimal. Often there is a ‘prompt character’ or a ‘cursor’ and the latter may be animated so as to pulse visibly, an expression of waiting. In principle, even these minimal perceptible phenomena are unnecessary. Presented with computational device and keyboard, a certain type of human operator, user, programmer knows what to do. They will compose lines of formal, tokenized text and these lines will, eventually, persuade the computer to function or behave – and to be humanly perceived – as some other kind of machine.
+  </script>
+  <script id="55" type="module" pinned="">
+    const { value: nbsNotes } = await nbs().next();
+    display(nbsNotes);
+  </script>
+  <script id="57" type="text/markdown" pinned="">
+    #### *Note Drafts:*
+    <div id="nbs"> <!-- divs with this id have display:none in these inapm notebooks -->
+
+    <div id="sample"> Sample note text.</div>
+
+    </div>
+  </script>
+  <script id="59" type="module" pinned="">
+    import { nbs } from "observable:@shadoof/inapm0_shared"
+  </script>
+</notebook>
